@@ -53,7 +53,7 @@ from .forms import (
     CustomSetPasswordForm, CustomPasswordChangeForm
 )
 from .models import (
-    SlippageReport,  StrategySignalAccuracy,UserProfile
+    SlippageReport,  StrategySignalAccuracy,UserProfile,StrategyWeeklyMatch
 )
 
 def root_redirect(request):
@@ -506,7 +506,7 @@ def manage_account_view(request):
 
 @login_required
 def data_accuracy_view(request):
-   #  qs = DataAccuracyRecord.objects.all().order_by('day', 'time')
+    qs = StrategyWeeklyMatch.objects.all().order_by()
 
     accuracy_table = [
         {
@@ -518,7 +518,7 @@ def data_accuracy_view(request):
     ]
 
     # ✅ Weekly provider match accuracy
-   # weekly_qs = WeeklyProviderAccuracy.objects.order_by('week_start', 'provider_name')
+    weekly_qs = StrategyWeeklyMatch.objects.order_by('week_start', 'provider_name')
     bar_data = [
         {
             "label": row.provider_name,
