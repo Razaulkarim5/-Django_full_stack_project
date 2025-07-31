@@ -1,0 +1,199 @@
+{% extends "performapp/base.html" %}
+{% block content %}
+
+<style>
+  .btn.active-button {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+</style>
+
+<div class="container mt-5">
+
+  {% if not request.user.is_staff %}
+    <div class="alert alert-danger text-center mb-4" role="alert">
+      ❌ Only admin users are allowed to access this page.
+    </div>
+  {% endif %}
+
+  <h2 class="text-center mb-4">Manage Account</h2>
+
+  {% if messages %}
+    <div class="mb-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <button class="btn btn-outline-success w-50 mb-3 d-block mx-auto" onclick="showSignupPanel()">Create New Account</button>
+
+  <div id="action-buttons" class="d-flex flex-column align-items-center gap-3">
+    <button class="btn btn-outline-primary w-50" onclick="showForm('username')">Change Username</button>
+    <button class="btn btn-outline-primary w-50" onclick="showForm('email')">Change Email</button>
+    <button class="btn btn-outline-primary w-50" onclick="showForm('password')">Change Password</button>
+    <button class="btn btn-outline-danger w-50" onclick="showForm('delete')">Delete Account</button>
+  </div>
+
+  {% if not verified_action %}
+  <div id="verify-form" class="mt-4">
+    <form method="POST" class="card p-4 mx-auto shadow-sm" style="max-width: 500px;">
+      {% csrf_token %}
+      <input type="hidden" name="action_type" id="action_type">
+
+      <div class="form-group mb-3">
+        <label><strong>Confirm Username</strong> (or leave blank if using email)</label>
+        <input type="text" name="current_username" class="form-control">
+      </div>
+
+      <div class="form-group mb-3">
+        <label><strong>Confirm Email</strong> (or leave blank if using username)</label>
+        <input type="email" name="current_email" class="form-control">
+      </div>
+
+      <div class="form-group mb-4">
+        <label><strong>Confirm Password</strong></label>
+        <div class="input-group">
+          <input type="password" name="current_password" id="current_password" required class="form-control">
+          <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('current_password')">Show</button>
+        </div>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Verify</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if verified_action %}
+  <form method="POST" class="card p-4 mx-auto mt-4 shadow-sm" style="max-width: 500px;">
+    {% csrf_token %}
+    <input type="hidden" name="action_type" value="{{ verified_action }}">
+
+    {% if verified_action == 'username' %}
+      <h5 class="text-center mb-3 text-primary">Change Username</h5>
+      <div class="form-group mb-3">
+        <label>New Username</label>
+        <input type="text" name="new_username" class="form-control" required>
+      </div>
+      <div class="form-group mb-4">
+        <label>Confirm New Username</label>
+        <input type="text" name="confirm_new_username" class="form-control" required>
+      </div>
+
+    {% elif verified_action == 'email' %}
+      <h5 class="text-center mb-3 text-primary">Change Email</h5>
+      <div class="form-group mb-3">
+        <label>New Email</label>
+        <input type="email" name="new_email" class="form-control" required>
+      </div>
+      <div class="form-group mb-4">
+        <label>Confirm New Email</label>
+        <input type="email" name="confirm_new_email" class="form-control" required>
+      </div>
+
+    {% elif verified_action == 'password' %}
+      <h5 class="text-center mb-3 text-primary">Change Password</h5>
+      <div class="form-group mb-3">
+        <label>New Password</label>
+        <div class="input-group">
+          <input type="password" name="new_password" id="new_password" class="form-control" required>
+          <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('new_password')">Show</button>
+        </div>
+      </div>
+      <div class="form-group mb-4">
+        <label>Confirm New Password</label>
+        <div class="input-group">
+          <input type="password" name="confirm_new_password" id="confirm_new_password" class="form-control" required>
+          <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('confirm_new_password')">Show</button>
+        </div>
+      </div>
+
+    {% elif verified_action == 'delete' %}
+      <h5 class="text-center text-danger mb-3">Delete Account</h5>
+      <p class="text-center text-danger">Are you sure you want to delete your account? This action is irreversible.</p>
+      <div class="d-grid">
+        <button type="submit" name="confirm_delete" value="yes" class="btn btn-danger">Yes, Delete My Account</button>
+      </div>
+    {% endif %}
+
+    {% if verified_action != 'delete' %}
+      <div class="d-grid mt-3">
+        <button type="submit" class="btn btn-success">Apply Changes</button>
+      </div>
+    {% endif %}
+  </form>
+  {% endif %}
+
+  <!-- ✅ Signup form (initially hidden) -->
+   <div id="signup-form" class="card p-4 mx-auto mt-4 shadow-sm" style="max-width: 500px; display: none;">
+      <h5 class="text-center mb-3 text-success">Create New Account</h5>
+
+      <form method="post" action="{% url 'signup' %}">
+          {% csrf_token %}
+
+          <input type="text" name="username" placeholder="Username" value="{{ form.username.value|default_if_none:'' }}" required>
+          {% if form.username.errors %}
+              <p style="color: red; font-size: 12px;">{{ form.username.errors.0 }}</p>
+          {% endif %}
+
+          <input type="email" name="email" placeholder="Email" value="{{ form.email.value|default_if_none:'' }}" required>
+          {% if form.email.errors %}
+              <p style="color: red; font-size: 12px;">{{ form.email.errors.0 }}</p>
+          {% endif %}
+
+          <input type="text" name="first_name" placeholder="First Name" value="{{ form.first_name.value|default_if_none:'' }}">
+          <input type="text" name="last_name" placeholder="Last Name" value="{{ form.last_name.value|default_if_none:'' }}">
+
+          <div class="password-wrapper">
+              <input type="password" name="password1" placeholder="Password" id="signup-password1" required>
+              <button type="button" onclick="togglePassword('signup-password1')">Show</button>
+          </div>
+
+          <div class="password-wrapper">
+              <input type="password" name="password2" placeholder="Confirm Password" id="signup-password2" required>
+              <button type="button" onclick="togglePassword('signup-password2')">Show</button>
+          </div>
+
+          <button type="submit">Register</button>
+      </form>
+    </div>
+
+ 
+
+</div>
+
+<script>
+  function showForm(type) {
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('action_type').value = type;
+    document.getElementById('verify-form').style.display = 'block';
+    document.getElementById('action-buttons').style.display = 'none';
+
+    const buttons = document.querySelectorAll('#action-buttons button');
+    buttons.forEach(btn => btn.classList.remove('active-button'));
+
+    const selectedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(type));
+    if (selectedBtn) {
+      selectedBtn.classList.add('active-button');
+    }
+  }
+
+  function togglePassword(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+  }
+
+  function showSignupPanel() {
+    document.getElementById('verify-form').style.display = 'none';
+    document.getElementById('action-buttons').style.display = 'none';
+    document.getElementById('signup-form').style.display = 'block';
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'performapp/base.html' %}
+{% block title %}Update Status{% endblock %}
+
+{% block content %}
+  <div class="text-center mt-5">
+    <button id="update-btn" class="btn btn-info">🔄 Start Update</button>
+    <p id="update-status" class="mt-3 text-primary font-weight-bold"></p>
+    <pre id="log-output" style="text-align:left; white-space:pre-wrap; margin-top:10px;"></pre>
+</div>
+
+<script>
+document.getElementById('update-btn').addEventListener('click', function () {
+    const status = document.getElementById("update-status");
+    const log = document.getElementById("log-output");
+
+    status.innerText = "⏳ Updating... Please wait...";
+    log.innerText = "";
+
+    fetch("/update-data/", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "done") {
+            status.innerText = "✅ Update Completed";
+            log.innerText = data.logs.join("\n\n");
+        } else {
+            status.innerText = "❌ Update Failed";
+        }
+    })
+    .catch(() => {
+        status.innerText = "❌ Could not connect to server.";
+    });
+});
+</script>
+{% endblock %}

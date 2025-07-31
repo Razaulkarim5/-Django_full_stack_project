@@ -1,0 +1,302 @@
+{% extends 'performapp/base.html' %}
+{% block title %}Strategy Report{% endblock %}
+{% block content %}
+{% load dict_access %}
+
+<div class="performance-section" style="padding: 20px;">
+  <h2>Strategy Performance</h2>
+
+  <!-- Dropdown Controls -->
+  <div class="performance-controls" style="
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 0;
+      background: white;
+      padding: 10px 20px;
+      z-index: 1100;
+      border-bottom: 1px solid #ccc;
+    ">
+
+    <form method="get" action="{% url 'strategy_performance' %}" id="performance-form">
+      <!-- Year Dropdown -->
+      <select name="year" onchange="document.getElementById('performance-form').submit();">
+        {% for year in years %}
+          <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+
+      <!-- Symbol Dropdown -->
+      <select name="symbol" onchange="document.getElementById('performance-form').submit();">
+        {% for sym in available_symbols %}
+          <option value="{{ sym }}" {% if sym == selected_symbol %}selected{% endif %}>{{ sym }}</option>
+        {% endfor %}
+      </select>
+
+      <!-- Strategy Dropdown -->
+      <select name="strategy" onchange="document.getElementById('performance-form').submit();">
+        {% for s in available_strategies %}
+          <option value="{{ s }}" {% if s == selected_strategy %}selected{% endif %}>Strategy {{ s|cut:"_equity" }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    <div style="
+      background-color: #d9f4ff;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      border-radius: 4px;
+      color: #003049;
+      margin-left: auto; 
+    ">
+      Total Slippage: <span id="total-slippage-value">{{ total_slippage }}</span>
+    </div>
+
+  </div>
+     
+  
+
+
+  {% if selected_strategy != 'none' %}
+  <div class="container-fluid mt-4 row g-4">
+    <!-- Equity Chart -->
+    <div class="col-md-9">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">Equity Curve</div>
+        <div class="card-body">
+          <div id="equity-chart"></div>
+
+         
+
+        </div>
+        <!-- ✅ Signal Legend Box OUTSIDE the chart, near metrics -->
+        
+      </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white fw-bold">Performance Metrics</div>
+        <div class="card-body">
+          <table class="table table-sm">
+            <tr><td>Annualized Return</td><td class="text-end">{{ annual_return }}</td></tr>
+            <tr><td>Total Return</td><td class="text-end">{{ total_return }}</td></tr>
+            <tr><td>Number of Trades</td><td class="text-end">{{ number_of_trades }}</td></tr>
+            <tr><td>Sharpe Ratio</td><td class="text-end">{{ sharpe_ratio }}</td></tr>
+            <tr><td>Calmar Ratio</td><td class="text-end">{{ calmar_ratio }}</td></tr>
+            <tr><td>Maximum Dropdown</td><td class="text-end">{{ maximum_dropdown|floatformat:3 }}</td></tr>
+            <tr><td>Slippage</td><td class="text-end">{{ slippage }}</td></tr>
+            <tr><td>Beta</td><td class="text-end">{{ beta }}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if monthly_table_rows %}
+  <!-- Monthly Table -->
+  <div class="row mt-4">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">Monthly Performance</div>
+        <div class="card-body">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-success">
+              <tr>
+                <th>Year</th>
+                {% for month in month_names %}<th>{{ month }}</th>{% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in monthly_table_rows %}
+                <tr>
+                  <td>{{ row.year }}</td>
+                  {% for month in month_names %}
+                    {% with val=row|dict_get:month %}
+                      <td>
+                        {% if val != None %}
+                          <span style="color:{% if val >= 0 %}green{% else %}red{% endif %};">
+                            {{ val|floatformat:2 }}%
+                          </span>
+                        {% else %}-{% endif %}
+                      </td>
+                    {% endwith %}
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+   <!-- Table Card -->
+  <div class="card shadow-sm col-md-12">
+    <div class="card-header bg-success text-white fw-bold">
+      📋 Slippage Report Table
+    </div>
+    <div class="card-body">
+      <!-- Make table scrollable and sticky head -->
+      <div style="max-height: 500px; overflow-y: auto;">
+        <table class="table table-striped table-bordered mt-2" style="width: 100%; border-collapse: collapse;">
+          <thead style="
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 1020;
+            border-bottom: 2px solid #ccc;
+          ">
+            <tr>
+              <th>Signal Time</th>
+              <th>Backtest Time</th>
+              <th>BUY/SELL</th>
+              <th>Signal Price</th>
+              <th>Backtest Price</th>
+              <th>Order Type</th>
+              <th>Amount</th>
+              <th>Slippage</th>
+              <th>Slippage (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in slippage_data %}
+            <tr>
+              <td>{{ row.signal_time }}</td>
+              <td>{{ row.backtest_time }}</td>
+              <td style="color: {% if row.side == 'BUY' %}green{% else %}red{% endif %}; font-weight: bold;">
+                {{ row.side }}
+              </td>
+              <td>{{ row.signal_price }}</td>
+              <td>{{ row.backtest_price }}</td>
+              <td>{{ row.order_type }}</td>
+              <td>{{ row.amount|floatformat:8 }}</td>
+              <td>{{ row.slippage }}</td>
+              <td>{{ row.slippage_pct|floatformat:2 }}%</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9">No data available.</td></tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% if selected_strategy != 'none' %}
+<script>
+  const equityData = {{ equity_data|safe }};
+  const times = equityData.map(row => new Date(row.time));
+  const equityIII = equityData.map(row => parseFloat(row.equity_iii || 0));
+  const equityStrategy = equityData.map(row => parseFloat(row.equity_strategy || 0));
+  const equityBTC = equityData.map(row => parseFloat(row.equity_i_btc || 0));
+  const equityETH = equityData.map(row => parseFloat(row.equity_i_eth || 0));
+  const equityLabel = "{{ equity_ii_label }}";
+  const selectedSymbol = "{{ selected_symbol }}";
+  const signals = equityData.map(row => Number(row.signal_t_1));  // ✅ cast to number
+
+  const traces = [];
+
+  if (equityIII.some(val => val !== 0)) {
+    traces.push({
+      x: times,
+      y: equityIII,
+      name: "Custom Equity",
+      mode: "lines",
+      line: { color: "green", width: 1.5 }
+    });
+  }
+
+  if (equityStrategy.some(val => val !== 0)) {
+    traces.push({
+      x: times,
+      y: equityStrategy,
+      name: equityLabel,
+      mode: "lines",
+      line: { color: "orange", width: 2 }
+    });
+  }
+
+  if (selectedSymbol === "BTC") {
+    traces.push({
+      x: times,
+      y: equityBTC,
+      name: "BTC Equity",
+      mode: "lines",
+      line: { color: "blue", width: 1.5 }
+    });
+  } else if (selectedSymbol === "ETH") {
+    traces.push({
+      x: times,
+      y: equityETH,
+      name: "ETH Equity",
+      mode: "lines",
+      line: { color: "purple", width: 1.5 }
+    });
+  }
+
+  const backgroundShapes = times.map((time, i) => {
+    const signal = signals[i];
+    const color =
+      signal === 1 ? 'rgba(0,200,0,0.6)' :
+      signal === -1 ? 'rgba(255,0,0,0.6)' :
+                      'rgba(0,140,255,0.4)';
+    return {
+      type: 'rect',
+      xref: 'x',
+      yref: 'paper',
+      x0: time,
+      x1: times[i + 1] || time,
+      y0: 0,
+      y1: 1,
+      fillcolor: color,
+      opacity: 0.4,
+      line: { width: 0 }
+    };
+  });
+
+  Plotly.newPlot('equity-chart', traces, {
+    title: 'Equity Curve Comparison',
+    xaxis: { title: 'Time', type: 'date', tickangle: -45 },
+    yaxis: { title: 'Equity' },
+    height: 450,
+    shapes: backgroundShapes
+  });
+
+  // ✅ Floating signal legend
+  const legendBox = document.createElement("div");
+  legendBox.style.cssText = `
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    background: white;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-size: 13px;
+    line-height: 1.6;
+    z-index: 100;
+  `;
+  legendBox.innerHTML = `
+    <b style="margin-bottom: 6px;">Signal Legend</b>
+    <div><span style="display:inline-block; width:14px; height:10px; background-color: rgba(0,140,255,0.4); margin-right:6px;"></span> Signal: 0</div>
+    <div><span style="display:inline-block; width:14px; height:10px; background-color: rgba(255,0,0,0.6); margin-right:6px;"></span> Signal: -1</div>
+    <div><span style="display:inline-block; width:14px; height:10px; background-color: rgba(0,200,0,0.6); margin-right:6px;"></span> Signal: 1</div>
+  `;
+
+  // append it to chart card body
+  document.querySelector(".card-body").style.position = "relative";
+  document.querySelector(".card-body").appendChild(legendBox);
+</script>
+{% endif %}
+
+{% endblock %}

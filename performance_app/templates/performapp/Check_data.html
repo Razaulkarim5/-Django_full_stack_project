@@ -1,0 +1,102 @@
+{% extends 'performapp/base.html' %}
+{% block title %}Data Accuracy Check{% endblock %}
+
+{% block content %}
+
+
+<!-- ✅ Main Table Container -->
+<div style="max-width: 900px; margin: auto;">
+  <table class="table table-bordered text-center align-left w-100">
+    <thead class="table-dark">
+      <tr>
+        <th style="width: 160px; text-align: center;">Strategy</th>
+        <th style="width: 100px;">Weekly Match(price_coinbase_premium_ccxt)</th>
+        <th style="width: 100px;">Calculated At</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in bar_data %}
+      <tr style="position: relative;">
+        <td style="text-align: left;">{{ item.label }}</td>
+
+        <td>
+          <div class="progress" style="height: 22px; width: 80px; margin: auto;">
+            <div class="progress-bar {% if item.match < 100 %}bg-danger{% else %}bg-success{% endif %}"
+                 style="width: 100%;">
+              {{ item.match }}%
+            </div>
+          </div>
+        </td>
+
+        <td style="position: relative;">
+          <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+            <button class="btn btn-sm 
+              {% if item.match < 100 %}
+                btn-danger
+              {% else %}
+                btn-primary
+              {% endif %}
+              toggle-hourly-btn"
+              data-target="#hourly-{{ forloop.counter }}"
+              data-match="{{ item.match }}"
+              type="button">
+              View Hourly
+            </button>
+
+            <div id="hourly-{{ forloop.counter }}"
+                 class="collapse bg-white shadow rounded border p-2"
+                 style="position: absolute; top: 0; right: -330px; width: 300px; z-index: 1000;">
+              <h6 class="text-center mb-2"><strong>{{ item.label }}</strong></h6>
+              <table class="table table-sm table-bordered mb-0 text-center">
+                <thead class="table-light">
+                  <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Match (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in accuracy_table %}
+                    {% if row.provider == item.label %}
+                    <tr>
+                      <td>{{ row.day }}</td>
+                      <td>{{ row.time }}</td>
+                      <td>{{ row.match }}%</td>
+                    </tr>
+                    {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ✅ Toggle Button Script -->
+<script>
+  document.querySelectorAll('.toggle-hourly-btn').forEach(btn => {
+    const collapseId = btn.dataset.target;
+    const match = parseFloat(btn.dataset.match);
+    const collapseElement = document.querySelector(collapseId);
+
+    btn.addEventListener('click', () => {
+      const isShown = collapseElement.classList.contains('show');
+
+      if (!isShown) {
+        collapseElement.classList.add('show');
+        btn.classList.remove('btn-danger', 'btn-primary');
+        btn.classList.add('btn-secondary');
+      } else {
+        collapseElement.classList.remove('show');
+        btn.classList.remove('btn-secondary');
+        btn.classList.add(match < 100 ? 'btn-danger' : 'btn-primary');
+      }
+    });
+  });
+</script>
+{% endblock %}

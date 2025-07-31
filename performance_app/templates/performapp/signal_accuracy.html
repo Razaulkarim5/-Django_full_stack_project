@@ -1,0 +1,31 @@
+<!-- templates/signal_accuracy.html -->
+{% extends 'performapp/base.html' %}
+
+{% block content %}
+<h2>📊 Signal Accuracy Summary</h2>
+
+<table style="width: 100%; border-collapse: collapse; border: 2px solid #2e7d32; font-family: Arial, sans-serif; margin-top: 20px;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #2e7d32; padding: 8px 12px; background-color: #388e3c; color: white;">Strategy ID</th>
+      <th style="border: 1px solid #2e7d32; padding: 8px 12px; background-color: #388e3c; color: white;">Match %</th>
+      <th style="border: 1px solid #2e7d32; padding: 8px 12px; background-color: #388e3c; color: white;">Mismatch %</th>
+      <th style="border: 1px solid #2e7d32; padding: 8px 12px; background-color: #388e3c; color: white;">Calculated At</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in data %}
+    <tr>
+      <td style="border: 1px solid #2e7d32; padding: 8px 12px; text-align: center;">{{ row.strategy_id }}</td>
+      <td style="border: 1px solid #2e7d32; padding: 8px 12px; text-align: center;">{{ row.match_percent }}%</td>
+      <td style="border: 1px solid #2e7d32; padding: 8px 12px; text-align: center;">{{ row.mismatch_percent }}%</td>
+      <td style="border: 1px solid #2e7d32; padding: 8px 12px; text-align: center;">{{ row.calculated_at|date:"F j, Y, g:i a" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="border: 1px solid #2e7d32; padding: 8px 12px; text-align: center;">No data found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
