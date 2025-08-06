@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 
 from decimal import Decimal
 
-
+from django.utils.timezone import now
 
 class SlippageReport(models.Model):
     signal_time = models.DateTimeField(null=True, blank=True)
@@ -380,7 +380,9 @@ class Strategy12Backtest(StrategyBaseBacktest):
 class StrategySignalAccuracy(models.Model):
     strategy_id = models.PositiveSmallIntegerField()  # e.g., 1 to 12
     match_percent = models.FloatField()               # % of rows where backtest_signal == signal
-    mismatch_percent = models.FloatField()            # % of rows where they differ
+    mismatch_percent = models.FloatField()   
+    match_percent_after2025 = models.FloatField(null=True, blank=True)               # % of rows where backtest_signal == signal
+    mismatch_percentafter2025 = models.FloatField(null=True, blank=True)          # % of rows where they differ
 
     calculated_at = models.DateTimeField(auto_now_add=True)  # timestamp when calculated
 
@@ -392,182 +394,241 @@ class StrategySignalAccuracy(models.Model):
 
 
 
-class UserProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    raw_password = models.CharField(max_length=128, blank=True, null=True)
-    username = models.CharField(max_length=150, blank=True, null=True)  # ✅ New column
+
+
+
+
+class FactorStrategy910SnapshotBase(models.Model):
+    t = models.DateTimeField()
+    close_x = models.FloatField(null=True, blank=True)
+    close_y = models.FloatField(null=True, blank=True)
+    price_coinbase_premium_ccxt = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+# --- Previous Week Tables ---
+
+class FactorStrategy9SnapshotPrevWeek(FactorStrategy910SnapshotBase):
+    class Meta:
+        db_table = 'strategy_9_snapshot_prev_week'
+
+class FactorStrategy10SnapshotPrevWeek(FactorStrategy910SnapshotBase):
+    class Meta:
+        db_table = 'strategy_10_snapshot_prev_week'
+
+# --- Current Week Tables ---
+
+class FactorStrategy9SnapshotCurrentWeek(FactorStrategy910SnapshotBase):
+    class Meta:
+        db_table = 'strategy_9_snapshot_current_week'
+
+class FactorStrategy10SnapshotCurrentWeek(FactorStrategy910SnapshotBase):
+    class Meta:
+        db_table = 'strategy_10_snapshot_current_week'
+
+
+
+
+
+
+# === Strategy 1 ===
+class Strategy1Base(models.Model):
+    t = models.DateTimeField()
+    supply_active_1y_2y = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy1SnapshotPrevWeek(Strategy1Base):
+    class Meta:
+        db_table = 'strategy_1_snapshot_prev_week'
+
+class FactorStrategy1SnapshotCurrentWeek(Strategy1Base):
+    class Meta:
+        db_table = 'strategy_1_snapshot_current_week'
+
+# === Strategy 2 ===
+class Strategy2Base(models.Model):
+    t = models.DateTimeField()
+    derivatives_futures_open_interest_perpetual_sum = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy2SnapshotPrevWeek(Strategy2Base):
+    class Meta:
+        db_table = 'strategy_2_snapshot_prev_week'
+
+class FactorStrategy2SnapshotCurrentWeek(Strategy2Base):
+    class Meta:
+        db_table = 'strategy_2_snapshot_current_week'
+
+# === Strategy 3 ===
+class Strategy3Base(models.Model):
+    t = models.DateTimeField()
+    breakdowns_realized_cap_by_age_1y_2y = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy3SnapshotPrevWeek(Strategy3Base):
+    class Meta:
+        db_table = 'strategy_3_snapshot_prev_week'
+
+class FactorStrategy3SnapshotCurrentWeek(Strategy3Base):
+    class Meta:
+        db_table = 'strategy_3_snapshot_current_week'
+
+# === Strategy 4 ===
+class Strategy4Base(models.Model):
+    t = models.DateTimeField()
+    addresses_supply_distribution_relative_1k_10k = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy4SnapshotPrevWeek(Strategy4Base):
+    class Meta:
+        db_table = 'strategy_4_snapshot_prev_week'
+
+class FactorStrategy4SnapshotCurrentWeek(Strategy4Base):
+    class Meta:
+        db_table = 'strategy_4_snapshot_current_week'
+
+# === Strategy 5 ===
+class Strategy5Base(models.Model):
+    t = models.DateTimeField()
+    supply_hodl_waves_1y_2y = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy5SnapshotPrevWeek(Strategy5Base):
+    class Meta:
+        db_table = 'strategy_5_snapshot_prev_week'
+
+class FactorStrategy5SnapshotCurrentWeek(Strategy5Base):
+    class Meta:
+        db_table = 'strategy_5_snapshot_current_week'
+
+# === Strategy 6 ===
+class Strategy6Base(models.Model):
+    t = models.DateTimeField()
+    market_realized_volatility_3month = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy6SnapshotPrevWeek(Strategy6Base):
+    class Meta:
+        db_table = 'strategy_6_snapshot_prev_week'
+
+class FactorStrategy6SnapshotCurrentWeek(Strategy6Base):
+    class Meta:
+        db_table = 'strategy_6_snapshot_current_week'
+
+# === Strategy 7 ===
+class Strategy7Base(models.Model):
+    t = models.DateTimeField()
+    derivatives_options_atm_implied_volatility_1month = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy7SnapshotPrevWeek(Strategy7Base):
+    class Meta:
+        db_table = 'strategy_7_snapshot_prev_week'
+
+class FactorStrategy7SnapshotCurrentWeek(Strategy7Base):
+    class Meta:
+        db_table = 'strategy_7_snapshot_current_week'
+
+# === Strategy 8 ===
+class Strategy8Base(models.Model):
+    t = models.DateTimeField()
+    derivatives_futures_estimated_leverage_ratio = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy8SnapshotPrevWeek(Strategy8Base):
+    class Meta:
+        db_table = 'strategy_8_snapshot_prev_week'
+
+class FactorStrategy8SnapshotCurrentWeek(Strategy8Base):
+    class Meta:
+        db_table = 'strategy_8_snapshot_current_week'
+
+# === Strategy 11 ===
+class Strategy11Base(models.Model):
+    t = models.DateTimeField()
+    distribution_balances_over_spot_volume_daily = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy11SnapshotPrevWeek(Strategy11Base):
+    class Meta:
+        db_table = 'strategy_11_snapshot_prev_week'
+
+class FactorStrategy11SnapshotCurrentWeek(Strategy11Base):
+    class Meta:
+        db_table = 'strategy_11_snapshot_current_week'
+
+# === Strategy 12 ===
+class Strategy12Base(models.Model):
+    t = models.DateTimeField()
+    oi = models.FloatField(null=True, blank=True)
+    bal_usdt = models.FloatField(null=True, blank=True)
+    bal_usdc = models.FloatField(null=True, blank=True)
+    fut_oi_stablecoin_bal = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+class FactorStrategy12SnapshotPrevWeek(Strategy12Base):
+    class Meta:
+        db_table = 'strategy_12_snapshot_prev_week'
+
+class FactorStrategy12SnapshotCurrentWeek(Strategy12Base):
+    class Meta:
+        db_table = 'strategy_12_snapshot_current_week'
+
+
+
+class FactorStrategy12AllColumnAccuracyDetails(models.Model):
+    column_name = models.CharField(max_length=100)  # e.g., 'oi', 'bal_usdt'
+    accuracy_value = models.FloatField()            # Match percentage (0–100)
+    time_start = models.DateTimeField(null=True, blank=True)
+    time_end = models.DateTimeField(null=True, blank=True)
+    calculated_at = models.DateTimeField(default=now)
+
+    class Meta:
+        db_table = 'strategy_12_column_accuracy'
+        verbose_name = "Factor Strategy 12 Accuracy (Per Column)"
+        verbose_name_plural = "Factor Strategy 12 Accuracy Details (All Columns)"
 
     def __str__(self):
-        return self.user.username
-
-
-
-
-
-
-# Abstract base model for all factor strategy tables
-class FactorStrategySnapshotBase(models.Model):
-    t = models.DateTimeField()
-    close_x = models.FloatField(null=True, blank=True)
-    close_y = models.FloatField(null=True, blank=True)
-    price_coinbase_premium_ccxt = models.FloatField(null=True, blank=True)
-    
-
-    class Meta:
-        abstract = True
-
-
-class FactorStrategy1Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_1_snapshot'
-
-class FactorStrategy2Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_2_snapshot'
-
-class FactorStrategy3Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_3_snapshot'
-
-class FactorStrategy4Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_4_snapshot'
-
-class FactorStrategy5Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_5_snapshot'
-
-class FactorStrategy6Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_6_snapshot'
-
-class FactorStrategy7Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_7_snapshot'
-
-class FactorStrategy8Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_8_snapshot'
-
-class FactorStrategy9Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_9_snapshot'
-
-class FactorStrategy10Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_10_snapshot'
-
-class FactorStrategy11Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_11_snapshot'
-
-class FactorStrategy12Snapshot(FactorStrategySnapshotBase):
-    class Meta:
-        db_table = 'factor_strategy_12_snapshot'
-
-
-
-
-class FactorStrategySnapshotBasePrevious(models.Model): 
-    t = models.DateTimeField()
-    close_x = models.FloatField(null=True, blank=True)
-    close_y = models.FloatField(null=True, blank=True)
-    price_coinbase_premium_ccxt = models.FloatField(null=True, blank=True)
-
-    class Meta:
-        abstract = True
-class PreviousStrategy1Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 1 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_1_snapshot'
-
-
-class PreviousStrategy2Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 2 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_2_snapshot'
-
-
-class PreviousStrategy3Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 3 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_3_snapshot'
-
-
-class PreviousStrategy4Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 4 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_4_snapshot'
-
-
-class PreviousStrategy5Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 5 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_5_snapshot'
-
-
-class PreviousStrategy6Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 6 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_6_snapshot'
-
-
-class PreviousStrategy7Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 7 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_7_snapshot'
-
-
-class PreviousStrategy8Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 8 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_8_snapshot'
-
-
-class PreviousStrategy9Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 9 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_9_snapshot'
-
-
-class PreviousStrategy10Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 10 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_10_snapshot'
-
-
-class PreviousStrategy11Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 11 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_11_snapshot'
-
-
-class PreviousStrategy12Snapshot(FactorStrategySnapshotBasePrevious):
-    name = models.CharField(default='PreviousStrategy 12 Snapshot', max_length=50)
-
-    class Meta:
-        db_table = 'previous_strategy_12_snapshot'
-
-
-
-
-
+        return f"{self.column_name}: {self.accuracy_value:.2f}%"
 
 class StrategyWeeklyMatch(models.Model):
     strategy_name = models.CharField(max_length=100)
     weekly_match_metric = models.FloatField()
+    time_start = models.DateTimeField(null=True, blank=True)
+    time_end = models.DateTimeField(null=True, blank=True)
     calculated_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.strategy_name} - {self.weekly_match_metric:.2f}%"
+
+
+class SymbolPosition(models.Model):
+    symbol = models.CharField(max_length=50)
+    recorded_amount = models.DecimalField(max_digits=18, decimal_places=8)
+    actual_amount = models.DecimalField(max_digits=18, decimal_places=8)
+    amount_diff = models.DecimalField(max_digits=18, decimal_places=8)
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.symbol} | Diff: {self.amount_diff}"

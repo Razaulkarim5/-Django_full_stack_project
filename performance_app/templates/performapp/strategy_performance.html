@@ -99,41 +99,45 @@
 
   {% if monthly_table_rows %}
   <!-- Monthly Table -->
+  <!-- Monthly Table -->
   <div class="row mt-4">
     <div class="col-md-12">
       <div class="card shadow-sm">
         <div class="card-header bg-dark text-white fw-bold">Monthly Performance</div>
         <div class="card-body">
-          <table class="table table-bordered table-striped text-center">
-            <thead class="table-success">
-              <tr>
-                <th>Year</th>
-                {% for month in month_names %}<th>{{ month }}</th>{% endfor %}
-              </tr>
-            </thead>
-            <tbody>
-              {% for row in monthly_table_rows %}
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+              <thead class="table-success">
                 <tr>
-                  <td>{{ row.year }}</td>
-                  {% for month in month_names %}
-                    {% with val=row|dict_get:month %}
-                      <td>
-                        {% if val != None %}
-                          <span style="color:{% if val >= 0 %}green{% else %}red{% endif %};">
-                            {{ val|floatformat:2 }}%
-                          </span>
-                        {% else %}-{% endif %}
-                      </td>
-                    {% endwith %}
-                  {% endfor %}
+                  <th>Year</th>
+                  {% for month in month_names %}<th>{{ month }}</th>{% endfor %}
                 </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {% for row in monthly_table_rows %}
+                  <tr>
+                    <td>{{ row.year }}</td>
+                    {% for month in month_names %}
+                      {% with val=row|dict_get:month %}
+                        <td>
+                          {% if val != None %}
+                            <span style="color:{% if val >= 0 %}green{% else %}red{% endif %};">
+                              {{ val|floatformat:2 }}%
+                            </span>
+                          {% else %}-{% endif %}
+                        </td>
+                      {% endwith %}
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
+
 
 
    <!-- Table Card -->

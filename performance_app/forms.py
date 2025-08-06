@@ -6,7 +6,7 @@ from django.contrib.auth.forms import (
 )
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
-from .models import UserProfile  # ✅ Required to save raw_password
+# ✅ Required to save raw_password
 
 # ✅ Custom signup form that also stores raw password
 class CustomSignupForm(UserCreationForm):
@@ -18,11 +18,7 @@ class CustomSignupForm(UserCreationForm):
         model = User
         fields = ['username', 'email', 'first_name', 'last_name', 'password1', 'password2']
 
-    def save(self, commit=True):
-        user = super().save(commit)
-        raw_password = self.cleaned_data.get("password1")
-        UserProfile.objects.create(user=user, raw_password=raw_password)
-        return user
+    
 
 
 class CustomLoginForm(forms.Form):
@@ -62,16 +58,6 @@ class CustomPasswordResetForm(PasswordResetForm):
     def get_users(self, email):
         return User._default_manager.filter(email__iexact=email, is_active=True)
 
-
-class CustomPasswordChangeForm(PasswordChangeForm):
-    old_password = forms.CharField(label="Old Password", widget=forms.PasswordInput)
-    new_password1 = forms.CharField(label="New Password", widget=forms.PasswordInput)
-    new_password2 = forms.CharField(label="Confirm New Password", widget=forms.PasswordInput)
-
-
-class CustomSetPasswordForm(SetPasswordForm):
-    new_password1 = forms.CharField(label="New password", widget=forms.PasswordInput)
-    new_password2 = forms.CharField(label="Confirm new password", widget=forms.PasswordInput)
 
 
 class LogoutForm(forms.Form):

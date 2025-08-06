@@ -1,5 +1,6 @@
 
 import pandas as pd
+from django.db import connection
 from decimal import Decimal
 from django.core.management.base import BaseCommand
 from performance_app.models import (
@@ -14,8 +15,9 @@ class Command(BaseCommand):
     help = "Calculate slippage based on strategy signal time and Coinbase hourly close"
 
     def handle(self, *args, **kwargs):
-        self.stdout.write("Clearing old slippage records...")
-        SlippageReport_strategybase.objects.all().delete()
+        self.stdout.write("Clearing old slippage records using TRUNCATE...")
+        with connection.cursor() as cursor:
+            cursor.execute('TRUNCATE TABLE "performance_app_slippagereport_strategybase" RESTART IDENTITY CASCADE')
 
         self.stdout.write(" Loading Coinbase hourly data...")
         cb_df = pd.DataFrame(list(CoinbaseHourData.objects.all().values('symbol', 'time', 'close')))

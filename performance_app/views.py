@@ -1,3 +1,6 @@
+
+
+
 import calendar
 import logging
 import subprocess
@@ -15,9 +18,6 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth.views import (
-    PasswordResetView, PasswordResetConfirmView, PasswordChangeView
-)
 
 
 
@@ -29,7 +29,8 @@ from django.contrib.auth import update_session_auth_hash
 User = get_user_model()
 
 
-
+from datetime import datetime
+from django.utils.timezone import now
 
 from django.contrib.auth.hashers import check_password
 
@@ -49,12 +50,29 @@ from django.dispatch import receiver
 
 
 from .forms import (
-    CustomSignupForm, CustomLoginForm, CustomPasswordResetForm,
-    CustomSetPasswordForm, CustomPasswordChangeForm
+    CustomSignupForm, CustomLoginForm,
 )
 from .models import (
-    SlippageReport,  StrategySignalAccuracy,UserProfile,StrategyWeeklyMatch
+    SlippageReport,  StrategySignalAccuracy,StrategyWeeklyMatch,SymbolPosition,FactorStrategy12AllColumnAccuracyDetails
 )
+
+
+from performance_app.models import (
+    Strategy1Backtest, Strategy2Backtest, Strategy3Backtest,
+    Strategy4Backtest, Strategy5Backtest, Strategy6Backtest,
+    Strategy7Backtest, Strategy8Backtest, Strategy9Backtest,
+    Strategy10Backtest, Strategy11Backtest, Strategy12Backtest,
+)
+
+
+BACKTEST_MODEL_MAP = {
+    1: Strategy1Backtest, 2: Strategy2Backtest, 3: Strategy3Backtest,
+    4: Strategy4Backtest, 5: Strategy5Backtest, 6: Strategy6Backtest,
+    7: Strategy7Backtest, 8: Strategy8Backtest, 9: Strategy9Backtest,
+    10: Strategy10Backtest, 11: Strategy11Backtest, 12: Strategy12Backtest,
+}
+
+
 
 def root_redirect(request):
     logout(request)  # Force logout every time you hit "/"
@@ -84,27 +102,13 @@ def signup_view(request):
 
     if request.method == 'POST' and form.is_valid():
         new_user = form.save()
-        raw_pass = form.cleaned_data.get('password1')
-
-        # ✅ Use update_or_create to prevent IntegrityError
-        #UserProfile.objects.update_or_create(user=new_user, defaults={'raw_password': raw_pass},username=new_user.username )
-        UserProfile.objects.update_or_create(
-            user=new_user,
-            defaults={
-                'raw_password': raw_pass,
-                'username': new_user.username
-            }
-        )
-
-
-        messages.success(request, f"Account successfully created for user: {new_user.username}")
-        return redirect('signup')  # or same page depending on your flow
+        messages.success(request, f"✅ Account successfully created for user: {new_user.username}")
+        return redirect('signup')  # redirect or go to login page, up to you
 
     elif request.method == 'POST':
-        messages.error(request, " Please correct the errors.")
+        messages.error(request, "❌ Please correct the errors in the form.")
 
     return render(request, 'performapp/manage_account.html', {'form': form, 'form_type': 'signup'})
-
 
 # Optional custom logout (if you need to show a message)
 def logout_view(request):
@@ -122,8 +126,10 @@ def logout_view(request):
 def dashboard_view(request):
     return render(request, 'performapp/home.html')
 
-
-
+@login_required
+def symbol_position_view(request):
+    positions = SymbolPosition.objects.order_by('-timestamp')  # latest first
+    return render(request, 'performapp/symbol_position.html', {'positions': positions})
 
 
 @login_required
@@ -364,9 +370,69 @@ def strategy_performance(request):
 
 
 @login_required
+
+
 def signal_accuracy_view(request):
-    data = StrategySignalAccuracy.objects.all().order_by("strategy_id")
-    return render(request, "performapp/signal_accuracy.html", {"data": data})
+    view_mode = request.GET.get("view", "default")
+    start_date_str = request.GET.get("start_date")
+    end_date_str = request.GET.get("end_date")
+
+    context = {
+        "data": [],
+        "selected_view": view_mode,
+        "start_date": start_date_str,
+        "end_date": end_date_str,
+    }
+
+    if start_date_str:
+        try:
+            start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+        except ValueError:
+            start_date = None
+    else:
+        start_date = None
+
+    if end_date_str:
+        try:
+            end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
+        except ValueError:
+            end_date = now()
+    else:
+        end_date = now()
+
+    # ✅ If calendar used → calculate accuracy fresh from backtest
+    if start_date:
+        result = []
+        for strategy_id, model_class in BACKTEST_MODEL_MAP.items():
+            qs = model_class.objects.filter(time__date__gte=start_date.date(), time__date__lte=end_date.date())
+            total = match = 0
+            for row in qs:
+                if row.signal is not None and row.backtest_signal is not None:
+                    total += 1
+                    if row.signal == row.backtest_signal:
+                        match += 1
+
+            match_pct = round((match / total) * 100, 2) if total else 0
+            mismatch_pct = round(100 - match_pct, 2)
+            result.append({
+                "strategy_id": strategy_id,
+                "match_percent": match_pct,
+                "mismatch_percent": mismatch_pct,
+                "match_percent_after2025": None,
+                "mismatch_percentafter2025": None,
+                "calculated_at": now()
+            })
+        context["data"] = result
+    else:
+        # ✅ No calendar → use pre-calculated table
+        qs = StrategySignalAccuracy.objects.all()
+        if view_mode == "2025":
+            qs = qs.filter(calculated_at__year=2025)
+        else:
+            qs = qs.filter(calculated_at__year__gte=2024)
+        context["data"] = qs.order_by("strategy_id")
+
+    return render(request, "performapp/signal_accuracy.html", context)
 
 
 @login_required
@@ -381,6 +447,9 @@ def update_data_view(request):
             "calculate_monthly_performance",
             "calculate_and_store_strategy_base_slippage",
             "compare_signals",
+            "fetch_factor_snapshots",
+            "calculate_factor_dataaccuracy",
+            "fetch_and_store_symbol_position_data",
         ]
 
         logs = []
@@ -390,8 +459,8 @@ def update_data_view(request):
                     ['python', 'manage.py', cmd],
                     stderr=subprocess.STDOUT,
                     text=True,
-                    encoding='utf-8',  # ✅ Force Unicode-safe output
-                    errors='replace'   # Optional: replace unknown chars with �
+                    encoding='utf-8',
+                    errors='replace'
                 )
                 logs.append(f" {cmd} completed:\n{output}")
             except subprocess.CalledProcessError as e:
@@ -399,136 +468,40 @@ def update_data_view(request):
 
         return JsonResponse({'status': 'done', 'logs': logs})
 
-    return render(request, 'performapp/update.html')  # Your update page
-
-
-
-
-
-
-@staff_member_required
-def manage_account_view(request):
-    admin_user = request.user  # logged-in admin
-
-    if request.method == 'POST':
-        action_type = request.POST.get('action_type')
-
-        # Step 1: Verify Target User's Identity
-        if 'current_password' in request.POST:
-            current_username = request.POST.get('current_username', '').strip()
-            current_email = request.POST.get('current_email', '').strip()
-            current_password = request.POST.get('current_password')
-
-            # Find user by username or email
-            try:
-                if current_username:
-                    target_user = User.objects.get(username=current_username)
-                elif current_email:
-                    target_user = User.objects.get(email=current_email)
-                else:
-                    raise User.DoesNotExist
-            except User.DoesNotExist:
-                messages.error(request, "❌ Target user not found.")
-                return redirect('manage_account')
-
-            # Validate password of target user
-            if not target_user.check_password(current_password):
-                messages.error(request, "❌ Incorrect password for target user.")
-                return redirect('manage_account')
-
-            # ✅ Verified: Proceed to confirmation (especially for delete)
-            if action_type == 'delete':
-                return render(request, 'performapp/manage_account.html', {
-                    'verified_action': 'delete',
-                    'target_user_id': target_user.id,
-                    'target_username': target_user.username,
-                    'ask_confirm_delete': True
-                })
-
-            # Allow update actions to apply on **admin themselves** only (for security)
-            return render(request, 'performapp/manage_account.html', {
-                'verified_action': action_type,
-                'target_user_id': admin_user.id
-            })
-
-        # Step 2: Admin confirms deletion
-        elif action_type == 'delete' and request.POST.get('confirm_delete') == 'yes':
-            target_user_id = request.POST.get('target_user_id')
-            try:
-                target_user = User.objects.get(id=target_user_id)
-                target_user.delete()
-                messages.success(request, f"✅ Account '{target_user.username}' deleted successfully.")
-                return redirect('manage_account')
-            except User.DoesNotExist:
-                messages.error(request, "❌ User not found for deletion.")
-                return redirect('manage_account')
-
-        # Optional: Allow the admin to update **their own** info only
-        elif action_type == 'username':
-            new_username = request.POST.get('new_username')
-            confirm_username = request.POST.get('confirm_new_username')
-            if new_username == confirm_username:
-                admin_user.username = new_username
-                admin_user.save()
-                messages.success(request, "✅ Username updated successfully.")
-            else:
-                messages.error(request, "❌ Username confirmation does not match.")
-            return redirect('manage_account')
-
-        elif action_type == 'email':
-            new_email = request.POST.get('new_email')
-            confirm_email = request.POST.get('confirm_new_email')
-            if new_email == confirm_email:
-                admin_user.email = new_email
-                admin_user.save()
-                messages.success(request, "✅ Email updated successfully.")
-            else:
-                messages.error(request, "❌ Email confirmation does not match.")
-            return redirect('manage_account')
-
-        elif action_type == 'password':
-            new_password = request.POST.get('new_password')
-            confirm_password = request.POST.get('confirm_new_password')
-            if new_password == confirm_password:
-                admin_user.set_password(new_password)
-                admin_user.save()
-                update_session_auth_hash(request, admin_user)
-                messages.success(request, "✅ Password updated successfully.")
-            else:
-                messages.error(request, "❌ Password confirmation does not match.")
-            return redirect('manage_account')
-
-    return render(request, 'performapp/manage_account.html')
-
+    return render(request, 'performapp/update.html')
 
 
 
 
 @login_required
+
 def data_accuracy_view(request):
-    qs = StrategyWeeklyMatch.objects.all().order_by()
+    qs = StrategyWeeklyMatch.objects.all().order_by('-calculated_at')
 
     accuracy_table = [
         {
-            "day": row.day.strftime("%b %d, %Y"),
-            "time": row.time.strftime("%H:%M"),
-            "match": round(row.match_percentage, 1),
-            "provider": row.provider_name  # ✅ Include provider name
+            "strategy": row.strategy_name,
+            "match": round(row.weekly_match_metric, 1),
+            "start": row.time_start.strftime("%b %d, %Y %H:%M") if row.time_start else "N/A",
+            "end": row.time_end.strftime("%b %d, %Y %H:%M") if row.time_end else "N/A",
+            "calculated": row.calculated_at.strftime("%b %d, %Y %H:%M"),
         } for row in qs
     ]
 
-    # ✅ Weekly provider match accuracy
-    weekly_qs = StrategyWeeklyMatch.objects.order_by('week_start', 'provider_name')
+    # Bar chart data
     bar_data = [
         {
-            "label": row.provider_name,
-            "match": float(row.match_percentage),
-            "week": row.week_start.strftime("%b %d, %Y")
-        } for row in weekly_qs
+            "label": row.strategy_name,
+            "match": float(row.weekly_match_metric),
+            "calculated": row.calculated_at.strftime("%b %d, %Y")
+        } for row in qs
     ]
+
+    # NEW: Strategy 12 column-level accuracy
+    strategy12_details = FactorStrategy12AllColumnAccuracyDetails.objects.all().order_by('id')
 
     return render(request, 'performapp/Check_data.html', {
         "accuracy_table": accuracy_table,
         "bar_data": bar_data,
+        "strategy12_details": strategy12_details,  # pass to template
     })
-

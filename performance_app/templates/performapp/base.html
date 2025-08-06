@@ -8,7 +8,7 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{% static 'performapp/style.css' %}" />
-  
+
   <!-- DataTables CSS -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
@@ -19,72 +19,41 @@
 </head>
 <body>
 
-<div class="d-flex">
-  {% if request.user.is_authenticated %}
-    <div class="sidebar d-flex flex-column justify-content-between p-3" style="height: 100vh; width: 250px;">
-      <div>
-        <h2>Dashboard</h2>
+{% if request.user.is_authenticated %}
+<!-- ✅ FIXED SIDEBAR -->
+<div class="position-fixed top-0 start-0 vh-100 bg-secondary text-white d-flex flex-column justify-content-between p-3" style="width: 250px; z-index: 1030;">
+  <div>
+    <h4 class="text-white mb-4">Dashboard</h4>
 
-        <button class="{% if request.path == '/' %}active{% endif %}" onclick="window.location.href='{% url 'dashboard' %}'">
-          🏠 Home
-        </button>
+    <a href="{% url 'dashboard' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">🏠 Home</a>
+    <a href="{% url 'slipage_report' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/slipage_report/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">📊 Slippage Report</a>
+    <a href="{% url 'strategy_performance' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/strategy_performance/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">📈 Strategy Performance</a>
+    <a href="{% url 'data_accuracy' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/data-accuracy/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">🧪 Check Data Accuracy</a>
+    <a href="{% url 'signal_accuracy' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/signal-accuracy/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">🧪 Strategy Signal Accuracy</a>
+    <a href="{% url 'symbol_position' %}" class="btn btn-sm w-100 text-start text-white {% if request.path == '/symbol-position/' %}bg-primary{% else %}bg-dark{% endif %} mb-2">📦 Symbol Positions</a>
 
-        <button class="{% if request.path == '/slipage_report/' %}active{% endif %}" onclick="window.location.href='{% url 'slipage_report' %}'">
-          📊 Slippage Report
-        </button>
-
-        <button class="{% if request.path == '/strategy_performance/' %}active{% endif %}" onclick="window.location.href='{% url 'strategy_performance' %}'">
-          📈 Strategy Performance
-        </button>
-
-        <button class="{% if request.path == '/data-accuracy/' %}active{% endif %}" onclick="window.location.href='{% url 'data_accuracy' %}'">
-          🧪 Check Data Accuracy
-        </button>
-
-        <button class="{% if request.path == '/signal-accuracy/' %}active{% endif %}" onclick="window.location.href='{% url 'signal_accuracy' %}'">
-          🧪 Strategy signal Accuracy
-        </button>
-      </div>
-
-      <!-- 🔄 Update button at bottom -->
-      <div class="mt-4 d-flex flex-column gap-2">
-        
-      
-        <button class="btn btn-info w-100 fw-bold" onclick="window.location.href='{% url 'update_data' %}'">
-          🔄 Update
-        </button>
-
-
-
-        <form method="post" action="{% url 'logout' %}">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-danger w-100 fw-bold">
-            🚪 Logout
-          </button>
-        </form>
-
-
-        {% if request.user.is_authenticated and request.user.is_staff %}
-          <form action="/admin/" method="get">
-              <button type="submit" class="btn btn-dark w-100">🚪 Admin Panel</button>
-          </form>
-
-
-          <li>
-              <a href="{% url 'manage_account' %}">Manage Account</a>
-          </li>
-
-          <!-- You can add more admin-only links here -->
-        {% endif %}
-
-
-      </div>
-    </div>
-  {% endif %}
-
-  <div class="main-content container mt-4" style="{% if not request.user.is_authenticated %}width: 100%;{% endif %}">
-    {% block content %}{% endblock %}
   </div>
+
+  <!-- ✅ Bottom Buttons -->
+  <div class="mt-auto pt-3">
+    <a href="{% url 'update_data' %}" class="btn btn-info w-100 fw-bold mb-2">🔄 Update</a>
+
+    <form method="post" action="{% url 'logout' %}" class="mb-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger w-100 fw-bold">🚪 Logout</button>
+    </form>
+
+    {% if request.user.is_staff %}
+    <a href="{% url 'signup' %}" class="btn btn-secondary w-100 fw-bold mb-2">⚙️ Manage Account</a>
+    <a href="/admin/" class="btn btn-dark w-100 fw-bold">🛠️ Admin Panel</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ✅ MAIN CONTENT AREA -->
+<div style="margin-left: {% if request.user.is_authenticated %}250px{% else %}0{% endif %}; padding: 2rem;">
+  {% block content %}{% endblock %}
 </div>
 
 <!-- JS dependencies -->
@@ -102,25 +71,7 @@
       searching: false
     });
   });
-
-  function triggerUpdate() {
-    window.location.href = "{% url 'update_data' %}";
-  }
-
-  function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-      const cookies = document.cookie.split(';');
-      for (let i = 0; i < cookies.length; i++) {
-        const cookie = cookies[i].trim();
-        if (cookie.substring(0, name.length + 1) === (name + '=')) {
-          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-          break;
-        }
-      }
-    }
-    return cookieValue;
-  }
 </script>
+
 </body>
 </html>
