@@ -1,6 +1,4 @@
-
-
-
+from django.utils.timezone import make_aware, is_naive
 
 
 import io
@@ -170,16 +168,22 @@ class Command(BaseCommand):
                     self.stdout.write(f" Truncating strategy_{strategy_id}_backtest ...")
                     backtest_model.objects.all().delete()
 
-                    rows = [
-                        backtest_model(
-                            time=pd.to_datetime(row['t']),
-                            close=row['close'],
-                            backtest_signal=row['backtest_signal'],
-                            signal=row['signal'],
-                            signal_price=row['signal_price'],
-                            amount=row['amount'],
-                        ) for _, row in df.iterrows()
-                    ]
+                    rows = []
+                    for _, row in df.iterrows():
+                        dt = pd.to_datetime(row['t'])
+                        if is_naive(dt):
+                            dt = make_aware(dt)
+
+                        rows.append(
+                            backtest_model(
+                                time=dt,
+                                close=row['close'],
+                                backtest_signal=row['backtest_signal'],
+                                signal=row['signal'],
+                                signal_price=row['signal_price'],
+                                amount=row['amount'],
+                            )
+                        )
 
                     backtest_model.objects.bulk_create(rows)
                     self.stdout.write(self.style.SUCCESS(f" Inserted {len(rows)} backtest rows for strategy {strategy_id}"))

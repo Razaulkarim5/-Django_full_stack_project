@@ -1,5 +1,5 @@
 
-
+from django.utils.timezone import make_aware, is_naive
 from django.core.management.base import BaseCommand
 from django.utils.dateparse import parse_datetime
 from django.db import connection
@@ -105,8 +105,12 @@ class Command(BaseCommand):
 
         for row in reader:
             try:
+                dt = parse_datetime(row['t']) if 't' in row else None
+                if dt and is_naive(dt):
+                    dt = make_aware(dt)
+
                 kwargs = {
-                    't': parse_datetime(row['t']) if 't' in row else None
+                    't': dt
                 }
                 for field_name, csv_col_name in mapping.items():
                     value = row.get(csv_col_name)
@@ -132,3 +136,5 @@ class Command(BaseCommand):
         for strategy_id in range(1, 13):
             self.fetch_and_store(strategy_id, CURRENT_URL_TEMPLATE, CURRENT_MODEL_MAP[strategy_id], label="Current")
             self.fetch_and_store(strategy_id, PREVIOUS_URL_TEMPLATE, PREVIOUS_MODEL_MAP[strategy_id], label="Previous")
+
+

@@ -377,19 +377,7 @@ class Strategy12Backtest(StrategyBaseBacktest):
 
 
 
-class StrategySignalAccuracy(models.Model):
-    strategy_id = models.PositiveSmallIntegerField()  # e.g., 1 to 12
-    match_percent = models.FloatField()               # % of rows where backtest_signal == signal
-    mismatch_percent = models.FloatField()   
-    match_percent_after2025 = models.FloatField(null=True, blank=True)               # % of rows where backtest_signal == signal
-    mismatch_percentafter2025 = models.FloatField(null=True, blank=True)          # % of rows where they differ
 
-    calculated_at = models.DateTimeField(auto_now_add=True)  # timestamp when calculated
-
-    class Meta:
-        db_table = "strategy_signal_accuracy"
-        verbose_name = "Strategy Signal Accuracy"
-        verbose_name_plural = "Strategy Signal Accuracies"
 
 
 

@@ -1,7 +1,0 @@
-fetch_coinbase_hourly_data_benchmark
-fetch_data_from_server
-load+calculate_slippage
-combine_equity_together_calculation
-calculate_monthly_performance
-calculate_and_store_strategy_base_slippage
-compare_signals

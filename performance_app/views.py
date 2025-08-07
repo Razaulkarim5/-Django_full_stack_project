@@ -42,6 +42,8 @@ from django.urls import reverse_lazy
 from django.utils.http import urlsafe_base64_decode
 from django.views.decorators.csrf import csrf_exempt
 
+from django.utils.dateparse import parse_date
+from django.db.models import F
 
 
 from django.db.models.signals import post_save
@@ -53,7 +55,7 @@ from .forms import (
     CustomSignupForm, CustomLoginForm,
 )
 from .models import (
-    SlippageReport,  StrategySignalAccuracy,StrategyWeeklyMatch,SymbolPosition,FactorStrategy12AllColumnAccuracyDetails
+    SlippageReport,  StrategyWeeklyMatch,SymbolPosition,FactorStrategy12AllColumnAccuracyDetails
 )
 
 
@@ -371,72 +373,77 @@ def strategy_performance(request):
 
 @login_required
 
-
 def signal_accuracy_view(request):
-    view_mode = request.GET.get("view", "default")
     start_date_str = request.GET.get("start_date")
     end_date_str = request.GET.get("end_date")
 
     context = {
         "data": [],
-        "selected_view": view_mode,
         "start_date": start_date_str,
         "end_date": end_date_str,
     }
 
-    if start_date_str:
-        try:
-            start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
-        except ValueError:
-            start_date = None
-    else:
+    try:
+        start_date = datetime.strptime(start_date_str, "%Y-%m-%d") if start_date_str else None
+    except ValueError:
         start_date = None
 
-    if end_date_str:
-        try:
-            end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
-        except ValueError:
-            end_date = now()
-    else:
+    try:
+        end_date = datetime.strptime(end_date_str, "%Y-%m-%d") if end_date_str else now()
+    except ValueError:
         end_date = now()
 
-    # ✅ If calendar used → calculate accuracy fresh from backtest
-    if start_date:
-        result = []
-        for strategy_id, model_class in BACKTEST_MODEL_MAP.items():
-            qs = model_class.objects.filter(time__date__gte=start_date.date(), time__date__lte=end_date.date())
-            total = match = 0
-            for row in qs:
-                if row.signal is not None and row.backtest_signal is not None:
-                    total += 1
-                    if row.signal == row.backtest_signal:
-                        match += 1
+    result = []
 
-            match_pct = round((match / total) * 100, 2) if total else 0
-            mismatch_pct = round(100 - match_pct, 2)
-            result.append({
-                "strategy_id": strategy_id,
-                "match_percent": match_pct,
-                "mismatch_percent": mismatch_pct,
-                "match_percent_after2025": None,
-                "mismatch_percentafter2025": None,
-                "calculated_at": now()
-            })
-        context["data"] = result
-    else:
-        # ✅ No calendar → use pre-calculated table
-        qs = StrategySignalAccuracy.objects.all()
-        if view_mode == "2025":
-            qs = qs.filter(calculated_at__year=2025)
+    for strategy_id, model_class in BACKTEST_MODEL_MAP.items():
+        # Determine full available range if no start_date
+        if not start_date:
+            first = model_class.objects.order_by("time").first()
+            last = model_class.objects.order_by("-time").first()
+            if not first or not last:
+                # No data at all → still append with 0%
+                result.append({
+                    "strategy_id": strategy_id,
+                    "match_percent": 0.00,
+                    "mismatch_percent": 0.00,
+                    "calculated_at": now(),
+                })
+                continue
+            strategy_start = first.time.date()
+            strategy_end = last.time.date()
         else:
-            qs = qs.filter(calculated_at__year__gte=2024)
-        context["data"] = qs.order_by("strategy_id")
+            strategy_start = start_date.date()
+            strategy_end = end_date.date()
+
+        # Query and calculate accuracy
+        qs = model_class.objects.filter(time__date__gte=strategy_start, time__date__lte=strategy_end)
+        total = match = 0
+        for row in qs:
+            if row.signal is not None and row.backtest_signal is not None:
+                total += 1
+                if row.signal == row.backtest_signal:
+                    match += 1
+
+        match_pct = round((match / total) * 100, 2) if total else 0.00
+        mismatch_pct = round(100 - match_pct, 2) if total else 0.00
+
+        result.append({
+            "strategy_id": strategy_id,
+            "match_percent": match_pct,
+            "mismatch_percent": mismatch_pct,
+            "calculated_at": now(),
+        })
+
+    # Ensure result is sorted by strategy ID
+    result.sort(key=lambda x: x["strategy_id"])
+    context["data"] = result
 
     return render(request, "performapp/signal_accuracy.html", context)
 
 
+
 @login_required
-@csrf_exempt
+
 def update_data_view(request):
     if request.method == 'POST':
         commands = [
@@ -446,7 +453,6 @@ def update_data_view(request):
             "combine_equity_together_calculation",
             "calculate_monthly_performance",
             "calculate_and_store_strategy_base_slippage",
-            "compare_signals",
             "fetch_factor_snapshots",
             "calculate_factor_dataaccuracy",
             "fetch_and_store_symbol_position_data",
@@ -470,6 +476,47 @@ def update_data_view(request):
 
     return render(request, 'performapp/update.html')
 
+@login_required
+
+def fetch_mismatches(request, strategy_id):
+    model = BACKTEST_MODEL_MAP.get(strategy_id)
+    if not model:
+        return JsonResponse({"rows": []}, status=400)
+
+    start_date_str = request.GET.get("start_date")
+    end_date_str = request.GET.get("end_date")
+
+    try:
+        if start_date_str:
+            start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+        else:
+            start_date = None
+
+        if end_date_str:
+            end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
+        else:
+            end_date = None
+    except ValueError:
+        return JsonResponse({"rows": []}, status=400)
+
+    qs = model.objects.exclude(signal=F("backtest_signal"))
+
+    # Apply date filtering
+    if start_date:
+        qs = qs.filter(time__date__gte=start_date.date())
+    if end_date:
+        qs = qs.filter(time__date__lte=end_date.date())
+
+    rows = [
+        {
+            "time": row.time.strftime("%Y-%m-%d %H:%M"),
+            "signal": row.signal,
+            "backtest_signal": row.backtest_signal
+        }
+        for row in qs.order_by("time")
+    ]
+
+    return JsonResponse({"rows": rows})
 
 
 

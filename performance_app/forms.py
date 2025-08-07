@@ -1,8 +1,8 @@
 from django import forms
 from django.contrib.auth.forms import (
-    UserCreationForm, AuthenticationForm,
-    PasswordResetForm, SetPasswordForm,
-    PasswordChangeForm
+    UserCreationForm, 
+    PasswordResetForm
+    
 )
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
@@ -52,11 +52,6 @@ class CustomLoginForm(forms.Form):
         return self.user
 
 
-class CustomPasswordResetForm(PasswordResetForm):
-    email_template_name = 'registration/password_reset_email.html'
-
-    def get_users(self, email):
-        return User._default_manager.filter(email__iexact=email, is_active=True)
 
 
 
