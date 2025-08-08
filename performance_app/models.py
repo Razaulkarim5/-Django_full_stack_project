@@ -379,13 +379,6 @@ class Strategy12Backtest(StrategyBaseBacktest):
 
 
 
-
-
-
-
-
-
-
 class FactorStrategy910SnapshotBase(models.Model):
     t = models.DateTimeField()
     close_x = models.FloatField(null=True, blank=True)

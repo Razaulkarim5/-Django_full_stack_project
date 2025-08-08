@@ -60,9 +60,9 @@ WSGI_APPLICATION = 'strategy_performance.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'bitcoin',
+        'NAME': '',
         'USER': 'postgres',
-        'PASSWORD': 'qudhil32',
+        'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '5432',
     }

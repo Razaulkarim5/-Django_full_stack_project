@@ -39,7 +39,12 @@ class Command(BaseCommand):
                 self.stdout.write(self.style.WARNING(f" No data found for Strategy {sid}"))
                 continue
 
-            df['time'] = pd.to_datetime(df['time']).dt.tz_convert('Asia/Kuala_Lumpur')
+            df['time'] = (
+                pd.to_datetime(df['time'])
+                .dt.tz_localize('UTC')
+                .dt.tz_convert('Asia/Kuala_Lumpur')
+            )
+
             df['month_period'] = df['time'].dt.to_period("M")
             df = df.sort_values(['symbol', 'month_period', 'time'])
 
