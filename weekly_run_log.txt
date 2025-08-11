@@ -1,0 +1,599 @@
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+ Truncating coinbase_hour_data table...
+ Fetching BTC from 2023-08-12 to 2025-08-11...
+ Inserted 17524 rows for BTC
+ Fetching ETH from 2023-08-12 to 2025-08-11...
+ Inserted 17524 rows for ETH
+ Fetching SOL from 2023-08-12 to 2025-08-11...
+ Inserted 17524 rows for SOL
+ Latest 2 years of data successfully stored.
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+ Error fetching /strategies: 500 Server Error: Internal Server Error for url: http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies
+ Fetching /strategies ...
+ Fetching /orders ...
+ Truncating Order table ...
+ Inserted 560 orders
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-11-17 06:05:02.659568+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-11-16 08:20:03.263887+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-12-20 10:05:02.733880+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-11-17 06:05:02.674814+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-11-16 08:01:05.653467+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:78: FutureWarning:
+
+Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2024-11-16 08:01:05.694333+00:00' has dtype incompatible with datetime64[ns], please explicitly cast to a compatible dtype first.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:91: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:92: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:95: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\load+calculate_slippage.py:96: SettingWithCopyWarning:
+
+
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+
+ Truncating existing slippage data...
+ Loading BTC and ETH orders...
+ Loading strategy_1 (BTC)...
+ Matching orders for strategy_1...
+ Matches found: 4
+ Saving strategy_1 slippage...
+ Loading strategy_2 (BTC)...
+ strategy_2 has no data. Skipping.
+ Loading strategy_3 (BTC)...
+ Matching orders for strategy_3...
+ Matches found: 5
+ Saving strategy_3 slippage...
+ Loading strategy_4 (BTC)...
+ Matching orders for strategy_4...
+ Matches found: 50
+ Saving strategy_4 slippage...
+ Loading strategy_5 (BTC)...
+ Matching orders for strategy_5...
+ Matches found: 4
+ Saving strategy_5 slippage...
+ Loading strategy_6 (BTC)...
+ strategy_6 has no data. Skipping.
+ Loading strategy_7 (BTC)...
+ strategy_7 has no data. Skipping.
+ Loading strategy_8 (BTC)...
+ strategy_8 has no data. Skipping.
+ Loading strategy_9 (BTC)...
+ Matching orders for strategy_9...
+ Matches found: 222
+ Saving strategy_9 slippage...
+ Loading strategy_10 (ETH)...
+ Matching orders for strategy_10...
+ Matches found: 272
+ Saving strategy_10 slippage...
+ Loading strategy_11 (BTC)...
+ strategy_11 has no data. Skipping.
+ Loading strategy_12 (BTC)...
+ Matching orders for strategy_12...
+ Matches found: 0
+ All BTC and ETH strategies processed.
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+ Processing Strategy 1 (BTC)
+ Strategy 1 saved 3268 rows.
+ Processing Strategy 2 (BTC)
+ No trades for Strategy 2. Skipping.
+ Processing Strategy 3 (BTC)
+ Skipping trade with missing dates: {'opened_at': datetime.datetime(2025, 6, 22, 4, 10, 4, 318909), 'closed_at': None, 'entry_price': Decimal('102727.90000000'), 'exit_price': None, 'amount': Decimal('-0.00200000')}
+ Strategy 3 saved 3290 rows.
+ Processing Strategy 4 (BTC)
+ Strategy 4 saved 5502 rows.
+ Processing Strategy 5 (BTC)
+ Strategy 5 saved 3268 rows.
+ Processing Strategy 6 (BTC)
+ No trades for Strategy 6. Skipping.
+ Processing Strategy 7 (BTC)
+ No trades for Strategy 7. Skipping.
+ Processing Strategy 8 (BTC)
+ No trades for Strategy 8. Skipping.
+ Processing Strategy 9 (BTC)
+ Skipping trade with missing dates: {'opened_at': datetime.datetime(2025, 8, 6, 15, 15, 4, 569168), 'closed_at': None, 'entry_price': Decimal('114966.50000000'), 'exit_price': None, 'amount': Decimal('0.00900000')}
+ Strategy 9 saved 6309 rows.
+ Processing Strategy 10 (ETH)
+ Skipping trade with missing dates: {'opened_at': datetime.datetime(2025, 8, 6, 16, 15, 1, 929072), 'closed_at': None, 'entry_price': Decimal('3649.71000000'), 'exit_price': None, 'amount': Decimal('0.42500000')}
+ Strategy 10 saved 6309 rows.
+ Processing Strategy 11 (BTC)
+ No trades for Strategy 11. Skipping.
+ Processing Strategy 12 (BTC)
+ Skipping trade with missing dates: {'opened_at': datetime.datetime(2025, 7, 4, 18, 10, 4, 458310), 'closed_at': None, 'entry_price': Decimal('107787.90000000'), 'exit_price': None, 'amount': Decimal('-0.00200000')}
+ Strategy 12 saved 507 rows.
+ All strategies processed with benchmark + strategy + custom equity.
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_monthly_performance.py:48: UserWarning:
+
+Converting to PeriodArray/Index representation will drop timezone information.
+
+ Strategy 1: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2024-11-30 23:00:00+08:00  ...               0.000000            6.862763
+1    BTC 2024-12-31 23:00:00+08:00  ...               0.070603            0.389275
+2    BTC 2025-01-31 23:00:00+08:00  ...               0.069629            9.968143
+3    BTC 2025-02-28 23:00:00+08:00  ...               0.181775           -2.040357
+4    BTC 2025-03-31 23:00:00+08:00  ...               0.128740           -3.399612
+
+[5 rows x 6 columns]
+ Strategy 1: Saved 6 monthly rows.
+ Strategy 2: Grouping monthly last-row data...
+ No data found for Strategy 2
+ Strategy 3: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2024-11-30 23:00:00+08:00  ...               0.000000            6.147577
+1    BTC 2024-12-31 23:00:00+08:00  ...               0.063452           -0.407981
+2    BTC 2025-01-31 23:00:00+08:00  ...               0.057396           -1.163870
+3    BTC 2025-02-28 23:00:00+08:00  ...               0.036184           23.158583
+4    BTC 2025-03-31 23:00:00+08:00  ...               0.254284           -3.399612
+
+[5 rows x 6 columns]
+ Strategy 3: Saved 6 monthly rows.
+ Strategy 4: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2024-12-31 23:00:00+08:00  ...               0.000000           -6.271436
+1    BTC 2025-01-31 23:00:00+08:00  ...              -0.059823           -0.461218
+2    BTC 2025-02-28 23:00:00+08:00  ...              -0.067327            0.651582
+3    BTC 2025-03-31 23:00:00+08:00  ...              -0.083869           -0.580747
+4    BTC 2025-04-30 23:00:00+08:00  ...              -0.066618            0.000000
+
+[5 rows x 6 columns]
+ Strategy 4: Saved 9 monthly rows.
+ Strategy 5: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2024-11-30 23:00:00+08:00  ...               0.000000            6.862763
+1    BTC 2024-12-31 23:00:00+08:00  ...               0.070603            0.389275
+2    BTC 2025-01-31 23:00:00+08:00  ...               0.069629            9.968143
+3    BTC 2025-02-28 23:00:00+08:00  ...               0.181775           -2.061469
+4    BTC 2025-03-31 23:00:00+08:00  ...               0.128528           -3.399612
+
+[5 rows x 6 columns]
+ Strategy 5: Saved 6 monthly rows.
+ Strategy 6: Grouping monthly last-row data...
+ No data found for Strategy 6
+ Strategy 7: Grouping monthly last-row data...
+ No data found for Strategy 7
+ Strategy 8: Grouping monthly last-row data...
+ No data found for Strategy 8
+ Strategy 9: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2024-11-30 23:00:00+08:00  ...               0.000000            3.516499
+1    BTC 2024-12-31 23:00:00+08:00  ...               0.037141            3.968887
+2    BTC 2025-01-31 23:00:00+08:00  ...               0.074854           -6.329833
+3    BTC 2025-02-28 23:00:00+08:00  ...               0.021129            5.535726
+4    BTC 2025-03-31 23:00:00+08:00  ...               0.043854           -9.581393
+
+[5 rows x 6 columns]
+ Strategy 9: Saved 10 monthly rows.
+ Strategy 10: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    ETH 2024-11-30 23:00:00+08:00  ...               0.000000           12.107017
+1    ETH 2024-12-31 23:00:00+08:00  ...               0.125998           15.182760
+2    ETH 2025-01-31 23:00:00+08:00  ...               0.277053          -16.284264
+3    ETH 2025-02-28 23:00:00+08:00  ...               0.132930           40.959822
+4    ETH 2025-03-31 23:00:00+08:00  ...               0.493743            7.651497
+
+[5 rows x 6 columns]
+ Strategy 10: Saved 10 monthly rows.
+ Strategy 11: Grouping monthly last-row data...
+ No data found for Strategy 11
+ Strategy 12: Grouping monthly last-row data...
+  symbol                      time  ...  equity_strategy_first  monthly_return_pct
+0    BTC 2025-06-30 23:00:00+08:00  ...               0.000000            4.591612
+1    BTC 2025-07-05 01:00:00+08:00  ...               0.038787           -2.240667
+
+[2 rows x 6 columns]
+ Strategy 12: Saved 2 monthly rows.
+ All strategies done.
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:52: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+C:\project2025\bit_coin_strategy_performance\Web_application_bitcoin\strategy_performance\performance_app\management\commands\calculate_and_store_strategy_base_slippage.py:78: FutureWarning:
+
+'H' is deprecated and will be removed in a future version, please use 'h' instead.
+
+Clearing old slippage records using TRUNCATE...
+ Loading Coinbase hourly data...
+ Processing Strategy 1 (BTC)...
+ Processing Strategy 2 (BTC)...
+ Processing Strategy 3 (BTC)...
+ Processing Strategy 4 (BTC)...
+ Processing Strategy 5 (BTC)...
+ Processing Strategy 6 (BTC)...
+ Processing Strategy 7 (BTC)...
+ Processing Strategy 8 (BTC)...
+ Processing Strategy 9 (BTC)...
+ Processing Strategy 10 (ETH)...
+ Processing Strategy 11 (BTC)...
+ Processing Strategy 12 (BTC)...
+Inserted 572 slippage records.
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+Fetching Current snapshot for Strategy 1 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/1/data/snapshot
+Truncated strategy_1_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_1_snapshot_current_week
+Fetching Previous snapshot for Strategy 1 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/1/data/snapshot/previous
+Truncated strategy_1_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_1_snapshot_prev_week
+Fetching Current snapshot for Strategy 2 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/2/data/snapshot
+Truncated strategy_2_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_2_snapshot_current_week
+Fetching Previous snapshot for Strategy 2 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/2/data/snapshot/previous
+Truncated strategy_2_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_2_snapshot_prev_week
+Fetching Current snapshot for Strategy 3 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/3/data/snapshot
+Truncated strategy_3_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_3_snapshot_current_week
+Fetching Previous snapshot for Strategy 3 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/3/data/snapshot/previous
+Truncated strategy_3_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_3_snapshot_prev_week
+Fetching Current snapshot for Strategy 4 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/4/data/snapshot
+Truncated strategy_4_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_4_snapshot_current_week
+Fetching Previous snapshot for Strategy 4 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/4/data/snapshot/previous
+Truncated strategy_4_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_4_snapshot_prev_week
+Fetching Current snapshot for Strategy 5 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/5/data/snapshot
+Truncated strategy_5_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_5_snapshot_current_week
+Fetching Previous snapshot for Strategy 5 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/5/data/snapshot/previous
+Truncated strategy_5_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_5_snapshot_prev_week
+Fetching Current snapshot for Strategy 6 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/6/data/snapshot
+Truncated strategy_6_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_6_snapshot_current_week
+Fetching Previous snapshot for Strategy 6 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/6/data/snapshot/previous
+Truncated strategy_6_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_6_snapshot_prev_week
+Fetching Current snapshot for Strategy 7 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/7/data/snapshot
+Truncated strategy_7_snapshot_current_week and reset primary key ID
+Inserted 4368 rows into strategy_7_snapshot_current_week
+Fetching Previous snapshot for Strategy 7 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/7/data/snapshot/previous
+Truncated strategy_7_snapshot_prev_week and reset primary key ID
+Inserted 4368 rows into strategy_7_snapshot_prev_week
+Fetching Current snapshot for Strategy 8 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/8/data/snapshot
+Truncated strategy_8_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_8_snapshot_current_week
+Fetching Previous snapshot for Strategy 8 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/8/data/snapshot/previous
+Truncated strategy_8_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_8_snapshot_prev_week
+Fetching Current snapshot for Strategy 9 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/9/data/snapshot
+Truncated strategy_9_snapshot_current_week and reset primary key ID
+Inserted 4368 rows into strategy_9_snapshot_current_week
+Fetching Previous snapshot for Strategy 9 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/9/data/snapshot/previous
+Truncated strategy_9_snapshot_prev_week and reset primary key ID
+Inserted 4368 rows into strategy_9_snapshot_prev_week
+Fetching Current snapshot for Strategy 10 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/10/data/snapshot
+Truncated strategy_10_snapshot_current_week and reset primary key ID
+Inserted 4368 rows into strategy_10_snapshot_current_week
+Fetching Previous snapshot for Strategy 10 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/10/data/snapshot/previous
+Truncated strategy_10_snapshot_prev_week and reset primary key ID
+Inserted 4368 rows into strategy_10_snapshot_prev_week
+Fetching Current snapshot for Strategy 11 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/11/data/snapshot
+Truncated strategy_11_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_11_snapshot_current_week
+Fetching Previous snapshot for Strategy 11 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/11/data/snapshot/previous
+Truncated strategy_11_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_11_snapshot_prev_week
+Fetching Current snapshot for Strategy 12 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/12/data/snapshot
+Truncated strategy_12_snapshot_current_week and reset primary key ID
+Inserted 4367 rows into strategy_12_snapshot_current_week
+Fetching Previous snapshot for Strategy 12 from http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/12/data/snapshot/previous
+Truncated strategy_12_snapshot_prev_week and reset primary key ID
+Inserted 4367 rows into strategy_12_snapshot_prev_week
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+[TRUNCATE] Cleared all records from StrategyWeeklyMatch.
+[TRUNCATE] Cleared all records from FactorStrategy12AllColumnAccuracyDetails.
+Strategy 1: 99.98% match (4198/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 2: 99.45% match (4176/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 3: 99.45% match (4176/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 4: 99.98% match (4198/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 5: 99.98% match (4198/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 6: 99.45% match (4176/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 7: 100.00% match (4200/4200) — from 2025-02-03 01:00:00 to 2025-07-28 00:00:00
+Strategy 8: 0.00% match (0/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 9: 99.98% match (4199/4200) — from 2025-02-03 02:00:00 to 2025-07-28 01:00:00
+Strategy 10: 99.98% match (4199/4200) — from 2025-02-03 02:00:00 to 2025-07-28 01:00:00
+Strategy 11: 99.60% match (4182/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+Strategy 12: 99.57% match (4176/4199) — from 2025-02-03 01:00:00 to 2025-07-27 23:00:00
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'admin' isn't unique. You may not be able to reverse all URLs in this namespace
+ Request failed: 500 Server Error: Internal Server Error for url: http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/positions
+âœ… Weekly pipeline finished at Mon 11/08/2025 11:50:13.20 
