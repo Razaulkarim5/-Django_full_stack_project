@@ -32,7 +32,7 @@ BACKTEST_MODEL_MAP = {
     10: Strategy10Backtest, 11: Strategy11Backtest, 12: Strategy12Backtest,
 }
 
-BASE_URL = "http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com"
+BASE_URL = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/api"
 
 class Command(BaseCommand):
     help = "Fetch ALL strategies, orders, trades, and backtests from API and store in DB"
@@ -151,7 +151,8 @@ class Command(BaseCommand):
             if backtest_model:
                 try:
                     self.stdout.write(f" Fetching /strategies/{strategy_id}/backtest (CSV)...")
-                    r = requests.get(f"{BASE_URL}/strategies/{strategy_id}/backtest", timeout=30)
+                    r = requests.post(f"{BASE_URL}/strategies/{strategy_id}/backtest", headers={"accept": "application/json"}, timeout=120)
+
                     r.raise_for_status()
 
                     if not r.content:
@@ -192,8 +193,6 @@ class Command(BaseCommand):
                     self.stderr.write(f" Error fetching backtest for strategy {strategy_id}: {e}")
             else:
                 self.stderr.write(f" No backtest model for strategy {strategy_id}")
-
-
 
 
 

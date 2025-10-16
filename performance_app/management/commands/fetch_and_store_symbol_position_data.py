@@ -8,7 +8,7 @@ class Command(BaseCommand):
     help = 'Fetch symbol position data and store it in the SymbolPosition table'
 
     def handle(self, *args, **kwargs):
-        url = 'http://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/positions'
+        url = 'https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/api/positions'
 
         try:
             response = requests.get(url)
