@@ -20,8 +20,25 @@ class Command(BaseCommand):
             cursor.execute('TRUNCATE TABLE "performance_app_slippagereport_strategybase" RESTART IDENTITY CASCADE')
 
         self.stdout.write(" Loading Coinbase hourly data...")
-        cb_df = pd.DataFrame(list(CoinbaseHourData.objects.all().values('symbol', 'time', 'close')))
-        cb_df['time'] = pd.to_datetime(cb_df['time'], utc=True)
+        qs = CoinbaseHourData.objects.all().values()  # get all fields; we'll detect the time column
+        cb_df = pd.DataFrame(list(qs))
+
+        if cb_df.empty:
+            self.stdout.write(self.style.WARNING("No CoinbaseHourData found. Exiting early."))
+            return
+
+        # detect/normalize time column
+        possible_time_cols = ['time', 'ts', 'timestamp', 'datetime', 'date_time']
+        time_col = next((c for c in possible_time_cols if c in cb_df.columns), None)
+        if time_col is None:
+            raise RuntimeError(f"Cannot find a time column in CoinbaseHourData. Columns: {list(cb_df.columns)}")
+
+        cb_df.rename(columns={time_col: 'time'}, inplace=True)
+        cb_df['time'] = pd.to_datetime(cb_df['time'], utc=True).dt.floor('H')
+
+        # fast lookup index
+        cb_lookup = cb_df.set_index(['symbol', 'time'])['close']
+
 
         strategy_map = {
             1: (Strategy1, 'BTC'), 2: (Strategy2, 'BTC'), 3: (Strategy3, 'BTC'),

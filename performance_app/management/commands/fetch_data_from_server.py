@@ -32,7 +32,7 @@ BACKTEST_MODEL_MAP = {
     10: Strategy10Backtest, 11: Strategy11Backtest, 12: Strategy12Backtest,
 }
 
-BASE_URL = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/api"
+BASE_URL = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com"
 
 class Command(BaseCommand):
     help = "Fetch ALL strategies, orders, trades, and backtests from API and store in DB"

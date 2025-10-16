@@ -8,8 +8,8 @@ import requests
 import csv
 import io
 
-CURRENT_URL_TEMPLATE = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/api/strategies/{}/data/snapshot"
-PREVIOUS_URL_TEMPLATE = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/api/strategies/{}/data/snapshot/previous"
+CURRENT_URL_TEMPLATE = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/{}/data/snapshot"
+PREVIOUS_URL_TEMPLATE = "https://ec2-54-65-253-74.ap-northeast-1.compute.amazonaws.com/strategies/{}/data/snapshot/previous"
 
 # Define how each strategy maps CSV columns to model fields
 STRATEGY_FIELD_MAP = {
